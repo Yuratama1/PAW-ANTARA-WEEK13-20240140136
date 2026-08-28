@@ -1,11 +1,15 @@
 const productService =
-  require('../services/product.service');
+  require(
+    '../services/product.service'
+  );
 
 const orderService =
-  require('../services/order.service');
+  require(
+    '../services/order.service'
+  );
 
 // =========================
-// HOME
+// RENDER HOME
 // =========================
 
 async function renderHome(
@@ -13,7 +17,6 @@ async function renderHome(
   res
 ) {
   try {
-
     const products =
       await productService
         .getAllProducts();
@@ -33,24 +36,27 @@ async function renderHome(
 
         storeName,
 
+        user:
+          req.user ||
+          null,
+
         error:
           req.query.error ||
           null,
       }
     );
-
   } catch (error) {
-
     console.error(
       'Render home error:',
       error
     );
 
-    res.status(500).send(
-      'Gagal memuat halaman: ' +
-      error.message
-    );
-
+    res
+      .status(500)
+      .send(
+        'Gagal memuat halaman: ' +
+        error.message
+      );
   }
 }
 
@@ -63,56 +69,43 @@ async function submitOrder(
   res
 ) {
   try {
-
     const {
       items,
     } = req.body;
 
-    // =========================
-    // VALIDATE CART
-    // =========================
-
     if (!items) {
-
       return res.redirect(
         '/?error=Keranjang masih kosong'
       );
-
     }
 
     let parsedItems;
 
     try {
-
       parsedItems =
-        typeof items === 'string'
-          ? JSON.parse(items)
+        typeof items ===
+        'string'
+          ? JSON.parse(
+              items
+            )
           : items;
-
     } catch (error) {
-
       return res.redirect(
         '/?error=Data keranjang tidak valid'
       );
-
     }
 
     if (
       !Array.isArray(
         parsedItems
       ) ||
-      parsedItems.length === 0
+      parsedItems.length ===
+        0
     ) {
-
       return res.redirect(
         '/?error=Keranjang masih kosong'
       );
-
     }
-
-    // =========================
-    // NORMALIZE ITEMS
-    // =========================
 
     const normalizedItems =
       parsedItems.map(
@@ -131,10 +124,6 @@ async function submitOrder(
         })
       );
 
-    // =========================
-    // CREATE ORDER
-    // =========================
-
     const result =
       await orderService
         .createOrder({
@@ -148,27 +137,18 @@ async function submitOrder(
             normalizedItems,
         });
 
-    // =========================
-    // FAILED
-    // =========================
-
     if (!result.success) {
-
       return res.redirect(
         '/?error=' +
         encodeURIComponent(
           result.message
         )
       );
-
     }
 
-    // =========================
-    // SUCCESS
-    // =========================
-
     const order =
-      result.order.toJSON();
+      result.order
+        .toJSON();
 
     res.render(
       'success',
@@ -177,22 +157,24 @@ async function submitOrder(
           process.env.STORE_NAME ||
           'Toko Kita',
 
+        user:
+          req.user,
+
         order,
       }
     );
-
   } catch (error) {
-
     console.error(
       'Submit order error:',
       error
     );
 
-    res.status(500).send(
-      'Gagal proses order: ' +
-      error.message
-    );
-
+    res
+      .status(500)
+      .send(
+        'Gagal proses order: ' +
+        error.message
+      );
   }
 }
 

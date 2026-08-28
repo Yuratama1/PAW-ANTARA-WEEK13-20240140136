@@ -1,24 +1,170 @@
-const { chatWithAI } = require('../services/gemini.service');
-const sendResponse = require('../utils/response');
+const {
+  chatWithAI,
+} = require(
+  '../services/gemini.service'
+);
 
-async function chat(req, res) {
+const sendResponse =
+  require(
+    '../utils/response'
+  );
+
+// =========================
+// CHAT CONTROLLER
+// =========================
+
+async function chat(
+  req,
+  res
+) {
   try {
-    const { message, history } = req.body;
+    const {
+      message,
+      history,
+    } = req.body;
 
-    if (!message || typeof message !== 'string' || !message.trim()) {
-      return sendResponse(res, { code: 400, success: false, message: 'message wajib diisi' });
+    // =========================
+    // VALIDATION
+    // =========================
+
+    if (
+      !message ||
+      typeof message !==
+        'string' ||
+      !message.trim()
+    ) {
+      return sendResponse(
+        res,
+        {
+          code: 400,
+
+          success:
+            false,
+
+          message:
+            'message wajib diisi',
+        }
+      );
     }
 
-    const result = await chatWithAI(message, Array.isArray(history) ? history : []);
+    // =========================
+    // AI CHAT
+    // =========================
 
-    return sendResponse(res, {
-      message: 'Berhasil dapat balasan',
-      data: result, // { reply, orderCreated }
-    });
-  } catch (err) {
-    console.error('Chat error:', err.message);
-    return sendResponse(res, { code: 500, success: false, message: 'Gagal menghubungi AI, coba lagi' });
+    const result =
+      await chatWithAI(
+        message.trim(),
+
+        Array.isArray(history)
+          ? history
+          : [],
+
+        req.user
+      );
+
+    // =========================
+    // NORMALIZE ORDER
+    // =========================
+
+    let orderCreated =
+      null;
+
+    if (
+      result.orderCreated
+    ) {
+      const order =
+        typeof result
+          .orderCreated
+          .toJSON ===
+        'function'
+          ? result
+              .orderCreated
+              .toJSON()
+          : result
+              .orderCreated;
+
+      orderCreated = {
+        id:
+          order.id,
+
+        buyerName:
+          order.buyerName,
+
+        totalAmount:
+          order.totalAmount,
+
+        status:
+          order.status,
+
+        items:
+          Array.isArray(
+            order.items
+          )
+            ? order.items.map(
+                (item) => ({
+                  productId:
+                    item.productId,
+
+                  productName:
+                    item.product
+                      ? item
+                          .product
+                          .name
+                      : 'Produk',
+
+                  quantity:
+                    item.quantity,
+
+                  price:
+                    item.price,
+
+                  subtotal:
+                    item.subtotal,
+                })
+              )
+            : [],
+      };
+    }
+
+    // =========================
+    // RESPONSE
+    // =========================
+
+    return sendResponse(
+      res,
+      {
+        message:
+          'Berhasil dapat balasan',
+
+        data: {
+          reply:
+            result.reply,
+
+          orderCreated,
+        },
+      }
+    );
+  } catch (error) {
+    console.error(
+      'Chat error:',
+      error
+    );
+
+    return sendResponse(
+      res,
+      {
+        code: 500,
+
+        success:
+          false,
+
+        message:
+          'Gagal menghubungi AI, coba lagi',
+      }
+    );
   }
 }
 
-module.exports = { chat };
+module.exports = {
+  chat,
+};

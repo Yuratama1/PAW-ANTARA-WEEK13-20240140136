@@ -1,22 +1,68 @@
-const bot = require('../config/telegram');
+const bot =
+  require('../config/telegram');
 
-const registerStartHandler = require('./handlers/start.handler');
-const registerStokHandler = require('./handlers/stok.handler');
+const registerStartHandler =
+  require(
+    './handlers/start.handler'
+  );
+
+const registerStokHandler =
+  require(
+    './handlers/stok.handler'
+  );
+
+// =========================
+// START TELEGRAM BOT
+// =========================
 
 function startBot() {
   if (!bot) {
-    console.warn('⚠️  Bot Telegram gak jalan (TELEGRAM_BOT_TOKEN belum diset di .env)');
+    console.log(
+      'ℹ️ Telegram Bot tidak dijalankan.'
+    );
+
     return;
   }
+
+  // =========================
+  // REGISTER HANDLERS
+  // =========================
 
   registerStartHandler(bot);
   registerStokHandler(bot);
 
-  bot.on('polling_error', (err) => {
-    console.error('Polling error:', err.message);
-  });
+  // =========================
+  // POLLING ERROR
+  // =========================
 
-  console.log('🤖 Bot Telegram aktif (long polling) - mode admin: notifikasi order + cek stok');
+  bot.on(
+    'polling_error',
+    (error) => {
+      console.error(
+        '❌ Telegram polling error:',
+        error.message
+      );
+    }
+  );
+
+  // =========================
+  // GENERAL ERROR
+  // =========================
+
+  bot.on(
+    'error',
+    (error) => {
+      console.error(
+        '❌ Telegram bot error:',
+        error.message
+      );
+    }
+  );
+
+  console.log(
+    '🤖 Telegram Bot aktif menggunakan Long Polling'
+  );
 }
 
-module.exports = startBot;
+module.exports =
+  startBot;

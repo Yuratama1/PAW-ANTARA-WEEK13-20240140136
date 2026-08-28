@@ -1,18 +1,193 @@
-<header class="bg-white border-b border-gray-200 py-4 px-6 mb-6">
-  <div class="max-w-5xl mx-auto flex items-center justify-between">
+<header
+  class="bg-white
+  border-b
+  border-gray-200
+  py-4
+  px-6
+  mb-6"
+>
+
+  <div
+    class="max-w-7xl
+    mx-auto
+    flex
+    items-center
+    justify-between
+    gap-4"
+  >
+
+    <!-- =========================
+         BRAND
+    ========================== -->
+
     <div>
-      <h1 class="text-xl font-bold text-gray-800"><%= storeName %></h1>
-      <p class="text-sm text-gray-500">Belanja & tanya-tanya lewat chat AI</p>
+
+      <h1
+        class="text-xl
+        font-bold
+        text-gray-800"
+      >
+        <%= storeName %>
+      </h1>
+
+      <p
+        class="text-sm
+        text-gray-500"
+      >
+        Belanja & tanya-tanya lewat chat AI
+      </p>
+
     </div>
-    <nav class="flex gap-2">
+
+    <!-- =========================
+         NAVIGATION
+    ========================== -->
+
+    <nav
+      class="flex
+      items-center
+      gap-2
+      flex-wrap
+      justify-end"
+    >
+
+      <!-- KATALOG -->
+
       <a
         href="/"
-        class="px-3 py-1.5 text-sm rounded-lg font-medium <%= active === 'katalog' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-600' %>"
-      >Katalog & Chat</a>
-      <a
-        href="/invoices"
-        class="px-3 py-1.5 text-sm rounded-lg font-medium <%= active === 'invoice' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-600' %>"
-      >Invoice</a>
+        class="px-3
+        py-1.5
+        text-sm
+        rounded-lg
+        font-medium
+        <%= active === 'katalog'
+          ? 'bg-blue-600 text-white'
+          : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+        %>"
+      >
+        Katalog & Chat
+      </a>
+
+      <!-- =========================
+           ADMIN MENU
+      ========================== -->
+
+      <% if (typeof user !== 'undefined' && user && user.role === 'admin') { %>
+
+        <a
+          href="/admin"
+          class="px-3
+          py-1.5
+          text-sm
+          rounded-lg
+          font-medium
+          <%= active === 'admin'
+            ? 'bg-blue-600 text-white'
+            : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+          %>"
+        >
+          Dashboard
+        </a>
+
+        <a
+          href="/admin/products"
+          class="px-3
+          py-1.5
+          text-sm
+          rounded-lg
+          font-medium
+          <%= active === 'products'
+            ? 'bg-blue-600 text-white'
+            : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+          %>"
+        >
+          Produk
+        </a>
+
+        <a
+          href="/invoices"
+          class="px-3
+          py-1.5
+          text-sm
+          rounded-lg
+          font-medium
+          <%= active === 'invoice'
+            ? 'bg-blue-600 text-white'
+            : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+          %>"
+        >
+          Invoice
+        </a>
+
+      <% } %>
+
+      <!-- =========================
+           CUSTOMER INFO
+      ========================== -->
+
+      <% if (typeof user !== 'undefined' && user && user.role === 'customer') { %>
+
+        <span
+          class="px-3
+          py-1.5
+          text-sm
+          rounded-lg
+          bg-green-50
+          text-green-700
+          font-medium"
+        >
+          Customer
+        </span>
+
+      <% } %>
+
+      <!-- =========================
+           LOGIN / LOGOUT
+      ========================== -->
+
+      <% if (typeof user !== 'undefined' && user) { %>
+
+        <form
+          action="/logout"
+          method="POST"
+        >
+
+          <button
+            type="submit"
+            class="px-3
+            py-1.5
+            text-sm
+            rounded-lg
+            font-medium
+            bg-red-50
+            text-red-600
+            hover:bg-red-100"
+          >
+            Logout
+          </button>
+
+        </form>
+
+      <% } else { %>
+
+        <a
+          href="/login"
+          class="px-3
+          py-1.5
+          text-sm
+          rounded-lg
+          font-medium
+          bg-gray-900
+          text-white
+          hover:bg-gray-800"
+        >
+          Login
+        </a>
+
+      <% } %>
+
     </nav>
+
   </div>
+
 </header>

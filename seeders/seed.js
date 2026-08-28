@@ -1,208 +1,414 @@
 require('dotenv').config();
+
 const bcrypt = require('bcryptjs');
-const { sequelize, Product, User } = require('../models');
+
+const {
+  sequelize,
+  Product,
+  User,
+} = require('../models');
+
+// =========================
+// PRODUCT DATA
+// =========================
+
+const products = [
+  {
+    name: 'Kaos Polos Hitam',
+    description:
+      'Kaos polos warna hitam berbahan cotton combed 30s.',
+    price: 75000,
+    stock: 25,
+  },
+  {
+    name: 'Kaos Polos Putih',
+    description:
+      'Kaos polos putih dengan bahan lembut dan nyaman.',
+    price: 75000,
+    stock: 30,
+  },
+  {
+    name: 'Kaos Oversize Cream',
+    description:
+      'Kaos oversize warna cream dengan desain minimalis.',
+    price: 95000,
+    stock: 18,
+  },
+  {
+    name: 'Kaos Oversize Navy',
+    description:
+      'Kaos oversize navy cocok untuk gaya casual.',
+    price: 95000,
+    stock: 20,
+  },
+  {
+    name: 'Hoodie Basic Black',
+    description:
+      'Hoodie basic warna hitam dengan bahan fleece.',
+    price: 225000,
+    stock: 15,
+  },
+  {
+    name: 'Hoodie Basic Grey',
+    description:
+      'Hoodie basic abu-abu nyaman untuk aktivitas harian.',
+    price: 225000,
+    stock: 12,
+  },
+  {
+    name: 'Hoodie Oversize Navy',
+    description:
+      'Hoodie oversize warna navy dengan cutting modern.',
+    price: 250000,
+    stock: 10,
+  },
+  {
+    name: 'Sweatshirt Cream',
+    description:
+      'Sweatshirt warna cream berbahan fleece premium.',
+    price: 185000,
+    stock: 14,
+  },
+  {
+    name: 'Sweatshirt Black',
+    description:
+      'Sweatshirt hitam dengan desain sederhana dan nyaman.',
+    price: 185000,
+    stock: 16,
+  },
+  {
+    name: 'Kemeja Flannel Red',
+    description:
+      'Kemeja flannel merah dengan motif kotak klasik.',
+    price: 175000,
+    stock: 10,
+  },
+  {
+    name: 'Kemeja Flannel Blue',
+    description:
+      'Kemeja flannel biru cocok untuk gaya casual.',
+    price: 175000,
+    stock: 12,
+  },
+  {
+    name: 'Kemeja Oxford White',
+    description:
+      'Kemeja Oxford putih untuk tampilan casual formal.',
+    price: 195000,
+    stock: 15,
+  },
+  {
+    name: 'Celana Chino Black',
+    description:
+      'Celana chino hitam slim fit untuk aktivitas sehari-hari.',
+    price: 210000,
+    stock: 18,
+  },
+  {
+    name: 'Celana Chino Cream',
+    description:
+      'Celana chino warna cream dengan bahan stretch.',
+    price: 210000,
+    stock: 17,
+  },
+  {
+    name: 'Cargo Pants Black',
+    description:
+      'Cargo pants hitam dengan beberapa kantong multifungsi.',
+    price: 245000,
+    stock: 13,
+  },
+  {
+    name: 'Cargo Pants Olive',
+    description:
+      'Cargo pants warna olive untuk gaya streetwear.',
+    price: 245000,
+    stock: 11,
+  },
+  {
+    name: 'Jeans Regular Blue',
+    description:
+      'Celana jeans biru regular fit dengan bahan denim kuat.',
+    price: 275000,
+    stock: 14,
+  },
+  {
+    name: 'Jeans Black',
+    description:
+      'Celana jeans hitam cocok untuk berbagai gaya.',
+    price: 285000,
+    stock: 12,
+  },
+  {
+    name: 'Topi Baseball Black',
+    description:
+      'Topi baseball hitam dengan desain minimalis.',
+    price: 85000,
+    stock: 20,
+  },
+  {
+    name: 'Topi Baseball Navy',
+    description:
+      'Topi baseball warna navy dengan adjustable strap.',
+    price: 85000,
+    stock: 18,
+  },
+  {
+    name: 'Beanie Black',
+    description:
+      'Beanie hitam berbahan rajut lembut dan nyaman.',
+    price: 65000,
+    stock: 16,
+  },
+  {
+    name: 'Beanie Grey',
+    description:
+      'Beanie abu-abu cocok untuk gaya casual.',
+    price: 65000,
+    stock: 14,
+  },
+  {
+    name: 'Totebag Canvas Black',
+    description:
+      'Totebag canvas hitam dengan kapasitas cukup besar.',
+    price: 70000,
+    stock: 22,
+  },
+  {
+    name: 'Totebag Canvas Cream',
+    description:
+      'Totebag canvas cream dengan desain sederhana.',
+    price: 70000,
+    stock: 21,
+  },
+  {
+    name: 'Jacket Coach Black',
+    description:
+      'Coach jacket hitam ringan dan nyaman dipakai.',
+    price: 295000,
+    stock: 10,
+  },
+  {
+    name: 'Jacket Coach Navy',
+    description:
+      'Coach jacket navy dengan tampilan clean.',
+    price: 295000,
+    stock: 9,
+  },
+  {
+    name: 'Denim Jacket Blue',
+    description:
+      'Jaket denim biru klasik dengan bahan berkualitas.',
+    price: 350000,
+    stock: 8,
+  },
+  {
+    name: 'Denim Jacket Black',
+    description:
+      'Jaket denim hitam cocok untuk outfit streetwear.',
+    price: 360000,
+    stock: 7,
+  },
+  {
+    name: 'Windbreaker Black',
+    description:
+      'Windbreaker hitam ringan untuk aktivitas outdoor.',
+    price: 280000,
+    stock: 11,
+  },
+  {
+    name: 'Windbreaker Olive',
+    description:
+      'Windbreaker olive tahan angin dengan desain modern.',
+    price: 280000,
+    stock: 10,
+  },
+];
+
+// =========================
+// SEED USERS
+// =========================
+
+async function seedUsers() {
+  const adminPassword =
+    await bcrypt.hash(
+      'admin123',
+      10
+    );
+
+  const customerPassword =
+    await bcrypt.hash(
+      'customer123',
+      10
+    );
+
+  await User.findOrCreate({
+    where: {
+      email:
+        'admin@example.com',
+    },
+
+    defaults: {
+      name:
+        'Admin Toko',
+
+      email:
+        'admin@example.com',
+
+      password:
+        adminPassword,
+
+      role:
+        'admin',
+    },
+  });
+
+  await User.findOrCreate({
+    where: {
+      email:
+        'customer@example.com',
+    },
+
+    defaults: {
+      name:
+        'Customer Demo',
+
+      email:
+        'customer@example.com',
+
+      password:
+        customerPassword,
+
+      role:
+        'customer',
+    },
+  });
+
+  console.log(
+    '✅ User admin dan customer siap'
+  );
+}
+
+// =========================
+// SEED PRODUCTS
+// =========================
+
+async function seedProducts() {
+  for (
+    const productData
+    of products
+  ) {
+    const [
+      product,
+      created,
+    ] =
+      await Product.findOrCreate({
+        where: {
+          name:
+            productData.name,
+        },
+
+        defaults:
+          productData,
+      });
+
+    if (created) {
+      console.log(
+        `+ Produk: ${product.name}`
+      );
+    }
+  }
+
+  const totalProducts =
+    await Product.count();
+
+  console.log(
+    `✅ Total produk sekarang: ${totalProducts}`
+  );
+}
+
+// =========================
+// MAIN SEED
+// =========================
 
 async function seed() {
   try {
     await sequelize.authenticate();
-    console.log('Koneksi database berhasil');
+
+    console.log(
+      '✅ Koneksi database berhasil'
+    );
 
     await sequelize.sync();
 
-    // =========================
-    // SEED PRODUCTS
-    // =========================
+    console.log(
+      '✅ Sync database berhasil'
+    );
 
-    const existingProducts = await Product.count();
+    await seedUsers();
 
-    if (existingProducts === 0) {
-      await Product.bulkCreate([
-        {
-          name: 'Kaos Polos A',
-          description:
-            'Bahan cotton combed 30s, adem, tersedia warna hitam dan putih. Cocok untuk penggunaan sehari-hari.',
-          price: 75000,
-          stock: 50,
-        },
-        {
-          name: 'Kaos Polos B',
-          description:
-            'Bahan cotton combed 24s yang lebih tebal dan premium, tersedia warna navy dan maroon.',
-          price: 95000,
-          stock: 30,
-        },
-        {
-          name: 'Kaos Oversize',
-          description:
-            'Kaos oversize berbahan cotton combed dengan potongan modern dan nyaman.',
-          price: 110000,
-          stock: 35,
-        },
-        {
-          name: 'Kaos Polo',
-          description:
-            'Kaos polo casual dengan bahan lembut, cocok untuk kegiatan santai maupun semi formal.',
-          price: 125000,
-          stock: 30,
-        },
-        {
-          name: 'Kemeja Flanel',
-          description:
-            'Kemeja motif kotak-kotak dengan bahan tebal dan nyaman digunakan.',
-          price: 150000,
-          stock: 20,
-        },
-        {
-          name: 'Kemeja Oxford',
-          description:
-            'Kemeja Oxford dengan desain clean dan bahan nyaman untuk kegiatan formal.',
-          price: 195000,
-          stock: 20,
-        },
-        {
-          name: 'Hoodie Basic',
-          description:
-            'Hoodie basic berbahan fleece yang hangat dan nyaman digunakan sehari-hari.',
-          price: 225000,
-          stock: 25,
-        },
-        {
-          name: 'Sweater Crewneck',
-          description:
-            'Sweater crewneck bergaya minimalis dengan bahan lembut dan nyaman.',
-          price: 200000,
-          stock: 25,
-        },
-        {
-          name: 'Jaket Denim',
-          description:
-            'Jaket denim klasik dengan potongan modern dan bahan denim berkualitas.',
-          price: 325000,
-          stock: 15,
-        },
-        {
-          name: 'Jaket Coach',
-          description:
-            'Jaket coach ringan dengan desain casual dan cocok digunakan sehari-hari.',
-          price: 275000,
-          stock: 20,
-        },
-        {
-          name: 'Celana Chino Slim Fit',
-          description:
-            'Celana chino slim fit berbahan stretch yang nyaman digunakan.',
-          price: 180000,
-          stock: 30,
-        },
-        {
-          name: 'Celana Cargo',
-          description:
-            'Celana cargo dengan beberapa kantong dan desain streetwear modern.',
-          price: 235000,
-          stock: 25,
-        },
-        {
-          name: 'Celana Jeans',
-          description:
-            'Celana jeans regular fit dengan bahan denim kuat dan nyaman.',
-          price: 250000,
-          stock: 20,
-        },
-        {
-          name: 'Sepatu Sneakers Canvas',
-          description:
-            'Sneakers canvas casual dengan desain simpel dan tersedia berbagai ukuran.',
-          price: 220000,
-          stock: 30,
-        },
-        {
-          name: 'Sepatu Running',
-          description:
-            'Sepatu running ringan dengan sol nyaman untuk aktivitas olahraga.',
-          price: 350000,
-          stock: 15,
-        },
-        {
-          name: 'Topi Baseball',
-          description:
-            'Topi baseball adjustable dengan desain minimalis dan casual.',
-          price: 85000,
-          stock: 40,
-        },
-        {
-          name: 'Tas Sling Bag',
-          description:
-            'Tas sling bag compact untuk membawa barang kebutuhan sehari-hari.',
-          price: 135000,
-          stock: 30,
-        },
-        {
-          name: 'Tas Backpack',
-          description:
-            'Backpack dengan ruang penyimpanan luas dan desain modern.',
-          price: 275000,
-          stock: 20,
-        },
-        {
-          name: 'Dompet Kulit',
-          description:
-            'Dompet kulit sintetis dengan desain elegan dan beberapa slot kartu.',
-          price: 120000,
-          stock: 35,
-        },
-        {
-          name: 'Beanie Knit',
-          description:
-            'Beanie berbahan rajut lembut untuk melengkapi gaya casual.',
-          price: 70000,
-          stock: 30,
-        },
-      ]);
+    await seedProducts();
 
-      console.log('20 produk dummy berhasil ditambahkan');
-    } else {
-      console.log(
-        `Produk sudah ada sebanyak ${existingProducts}, seeding produk dilewati supaya tidak duplikat`
-      );
-    }
+    console.log('');
+    console.log(
+      '=============================='
+    );
 
-    // =========================
-    // SEED USERS
-    // =========================
+    console.log(
+      '✅ SEEDING SELESAI'
+    );
 
-    const existingUsers = await User.count();
+    console.log(
+      '=============================='
+    );
 
-    if (existingUsers === 0) {
-      const adminPassword = await bcrypt.hash('admin123', 10);
-      const customerPassword = await bcrypt.hash('customer123', 10);
+    console.log('');
 
-      await User.bulkCreate([
-        {
-          name: 'Administrator',
-          email: 'admin@example.com',
-          password: adminPassword,
-          role: 'admin',
-        },
-        {
-          name: 'Customer Demo',
-          email: 'customer@example.com',
-          password: customerPassword,
-          role: 'customer',
-        },
-      ]);
+    console.log(
+      'Admin Login:'
+    );
 
-      console.log('Akun Admin dan Customer berhasil ditambahkan');
-    } else {
-      console.log(
-        `User sudah ada sebanyak ${existingUsers}, seeding user dilewati`
-      );
-    }
+    console.log(
+      'Email    : admin@example.com'
+    );
 
-    console.log('\nSeeding selesai ✅');
+    console.log(
+      'Password : admin123'
+    );
+
+    console.log('');
+
+    console.log(
+      'Customer Login:'
+    );
+
+    console.log(
+      'Email    : customer@example.com'
+    );
+
+    console.log(
+      'Password : customer123'
+    );
+
+    console.log('');
+
+    await sequelize.close();
+
     process.exit(0);
+  } catch (error) {
+    console.error(
+      '❌ Seeding gagal:',
+      error
+    );
 
-  } catch (err) {
-    console.error('Gagal seeding:', err.message);
+    try {
+      await sequelize.close();
+    } catch (
+      closeError
+    ) {
+      // Ignore
+    }
+
     process.exit(1);
   }
 }
