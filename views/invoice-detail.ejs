@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    Detail Invoice
+  </title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body
+  class="bg-gray-50
+  min-h-screen"
+>
+
+  <!-- NAVBAR -->
+
+  <header
+    class="bg-gray-900
+    text-white"
+  >
+
+    <div
+      class="max-w-5xl
+      mx-auto
+      px-6 py-4
+      flex
+      items-center
+      justify-between"
+    >
+
+      <div>
+
+        <h1
+          class="font-bold
+          text-lg"
+        >
+          <%= storeName %>
+        </h1>
+
+        <p
+          class="text-xs
+          text-gray-400"
+        >
+          Invoice Detail
+        </p>
+
+      </div>
+
+      <div
+        class="flex
+        items-center
+        gap-3"
+      >
+
+        <a
+          href="/invoices"
+          class="text-sm
+          text-gray-300
+          hover:text-white"
+        >
+          ← Kembali
+        </a>
+
+        <form
+          method="POST"
+          action="/logout"
+        >
+
+          <button
+            class="text-sm
+            text-red-300"
+          >
+            Logout
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <main
+    class="max-w-5xl
+    mx-auto
+    px-6 py-8"
+  >
+
+    <% if (error) { %>
+
+      <div
+        class="bg-red-50
+        border border-red-200
+        text-red-700
+        rounded-xl
+        px-4 py-3
+        mb-5"
+      >
+        <%= error %>
+      </div>
+
+    <% } %>
+
+    <!-- HEADER -->
+
+    <div
+      class="bg-white
+      border border-gray-200
+      rounded-xl
+      p-6
+      shadow-sm
+      mb-6"
+    >
+
+      <div
+        class="flex
+        flex-col
+        md:flex-row
+        md:items-center
+        justify-between
+        gap-5"
+      >
+
+        <div>
+
+          <p
+            class="text-sm
+            text-gray-400"
+          >
+            Invoice
+          </p>
+
+          <h2
+            class="text-2xl
+            font-bold
+            text-gray-800"
+          >
+            #INV-<%= String(order.id).padStart(4, '0') %>
+          </h2>
+
+          <p
+            class="text-sm
+            text-gray-500
+            mt-2"
+          >
+            <%= new Date(order.createdAt).toLocaleString('id-ID') %>
+          </p>
+
+        </div>
+
+        <!-- STATUS FORM -->
+
+        <form
+          action="/invoices/<%= order.id %>/status"
+          method="POST"
+          class="flex
+          items-end
+          gap-2"
+        >
+
+          <div>
+
+            <label
+              class="block
+              text-xs
+              text-gray-500
+              mb-1"
+            >
+              Status Pesanan
+            </label>
+
+            <select
+              name="status"
+              class="border
+              border-gray-300
+              rounded-lg
+              px-3 py-2
+              text-sm"
+            >
+
+              <option
+                value="pending"
+                <%= order.status === 'pending' ? 'selected' : '' %>
+              >
+                Pending
+              </option>
+
+              <option
+                value="processing"
+                <%= order.status === 'processing' ? 'selected' : '' %>
+              >
+                Processing
+              </option>
+
+              <option
+                value="completed"
+                <%= order.status === 'completed' ? 'selected' : '' %>
+              >
+                Completed
+              </option>
+
+              <option
+                value="cancelled"
+                <%= order.status === 'cancelled' ? 'selected' : '' %>
+              >
+                Cancelled
+              </option>
+
+            </select>
+
+          </div>
+
+          <button
+            type="submit"
+            class="bg-blue-600
+            hover:bg-blue-700
+            text-white
+            px-4 py-2
+            rounded-lg
+            text-sm
+            font-semibold"
+          >
+            Update
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+    <!-- CUSTOMER -->
+
+    <div
+      class="grid
+      md:grid-cols-2
+      gap-6
+      mb-6"
+    >
+
+      <div
+        class="bg-white
+        border border-gray-200
+        rounded-xl
+        p-5"
+      >
+
+        <p
+          class="text-xs
+          uppercase
+          font-semibold
+          text-gray-400
+          mb-3"
+        >
+          Customer
+        </p>
+
+        <p
+          class="font-bold
+          text-gray-800"
+        >
+          <%= order.buyerName %>
+        </p>
+
+        <% if (order.customer) { %>
+
+          <p
+            class="text-sm
+            text-gray-500
+            mt-1"
+          >
+            <%= order.customer.email %>
+          </p>
+
+        <% } %>
+
+      </div>
+
+      <div
+        class="bg-white
+        border border-gray-200
+        rounded-xl
+        p-5"
+      >
+
+        <p
+          class="text-xs
+          uppercase
+          font-semibold
+          text-gray-400
+          mb-3"
+        >
+          Status Saat Ini
+        </p>
+
+        <p
+          class="text-lg
+          font-bold
+          text-gray-800
+          capitalize"
+        >
+          <%= order.status %>
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- PRODUCTS -->
+
+    <div
+      class="bg-white
+      border border-gray-200
+      rounded-xl
+      overflow-hidden
+      mb-6"
+    >
+
+      <div
+        class="bg-gray-50
+        border-b
+        border-gray-200
+        px-5 py-4"
+      >
+
+        <h3
+          class="font-bold
+          text-gray-800"
+        >
+          Detail Produk
+        </h3>
+
+      </div>
+
+      <div
+        class="divide-y
+        divide-gray-100"
+      >
+
+        <% order.items.forEach(function(item) { %>
+
+          <div
+            class="p-5
+            flex
+            justify-between
+            gap-5"
+          >
+
+            <div>
+
+              <p
+                class="font-semibold
+                text-gray-800"
+              >
+                <%= item.product ? item.product.name : 'Produk' %>
+              </p>
+
+              <p
+                class="text-sm
+                text-gray-500
+                mt-1"
+              >
+                <%= item.quantity %>
+                ×
+                Rp<%= Number(item.price).toLocaleString('id-ID') %>
+              </p>
+
+            </div>
+
+            <p
+              class="font-bold
+              text-gray-800"
+            >
+              Rp<%= Number(item.subtotal).toLocaleString('id-ID') %>
+            </p>
+
+          </div>
+
+        <% }) %>
+
+      </div>
+
+    </div>
+
+    <!-- TOTAL -->
+
+    <div
+      class="bg-blue-50
+      border border-blue-100
+      rounded-xl
+      p-5
+      flex
+      justify-between
+      items-center"
+    >
+
+      <p
+        class="font-medium
+        text-gray-600"
+      >
+        Total Pembayaran
+      </p>
+
+      <p
+        class="text-2xl
+        font-bold
+        text-blue-600"
+      >
+        Rp<%= Number(order.totalAmount).toLocaleString('id-ID') %>
+      </p>
+
+    </div>
+
+  </main>
+
+</body>
+
+</html>

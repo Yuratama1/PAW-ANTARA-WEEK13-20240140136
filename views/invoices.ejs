@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    Daftar Invoice
+  </title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- NAVBAR -->
+
+  <header
+    class="bg-gray-900
+    text-white"
+  >
+
+    <div
+      class="max-w-7xl
+      mx-auto
+      px-6 py-4
+      flex
+      items-center
+      justify-between"
+    >
+
+      <div>
+
+        <h1
+          class="font-bold
+          text-lg"
+        >
+          <%= storeName %>
+        </h1>
+
+        <p
+          class="text-xs
+          text-gray-400"
+        >
+          Admin Panel
+        </p>
+
+      </div>
+
+      <nav
+        class="flex
+        items-center
+        gap-3"
+      >
+
+        <a
+          href="/admin"
+          class="text-sm
+          text-gray-300
+          hover:text-white"
+        >
+          Dashboard
+        </a>
+
+        <a
+          href="/admin/products"
+          class="text-sm
+          text-gray-300
+          hover:text-white"
+        >
+          Produk
+        </a>
+
+        <a
+          href="/invoices"
+          class="text-sm
+          bg-blue-600
+          px-3 py-2
+          rounded-lg"
+        >
+          Invoice
+        </a>
+
+        <form
+          action="/logout"
+          method="POST"
+        >
+
+          <button
+            type="submit"
+            class="text-sm
+            text-red-300
+            hover:text-red-200"
+          >
+            Logout
+          </button>
+
+        </form>
+
+      </nav>
+
+    </div>
+
+  </header>
+
+  <!-- CONTENT -->
+
+  <main
+    class="max-w-7xl
+    mx-auto
+    px-6 py-8"
+  >
+
+    <div
+      class="mb-6"
+    >
+
+      <h2
+        class="text-2xl
+        font-bold
+        text-gray-800"
+      >
+        Daftar Invoice
+      </h2>
+
+      <p
+        class="text-sm
+        text-gray-500
+        mt-1"
+      >
+        Kelola semua pesanan customer.
+      </p>
+
+    </div>
+
+    <% if (orders.length === 0) { %>
+
+      <div
+        class="bg-white
+        border border-gray-200
+        rounded-xl
+        p-10
+        text-center"
+      >
+
+        <div
+          class="text-5xl
+          mb-4"
+        >
+          📄
+        </div>
+
+        <p
+          class="text-gray-500"
+        >
+          Belum ada invoice.
+        </p>
+
+      </div>
+
+    <% } else { %>
+
+      <div
+        class="bg-white
+        border
+        border-gray-200
+        rounded-xl
+        overflow-hidden
+        shadow-sm"
+      >
+
+        <div
+          class="overflow-x-auto"
+        >
+
+          <table
+            class="w-full"
+          >
+
+            <thead
+              class="bg-gray-50"
+            >
+
+              <tr>
+
+                <th
+                  class="text-left
+                  text-xs
+                  font-semibold
+                  text-gray-500
+                  uppercase
+                  px-5 py-4"
+                >
+                  Invoice
+                </th>
+
+                <th
+                  class="text-left
+                  text-xs
+                  font-semibold
+                  text-gray-500
+                  uppercase
+                  px-5 py-4"
+                >
+                  Customer
+                </th>
+
+                <th
+                  class="text-left
+                  text-xs
+                  font-semibold
+                  text-gray-500
+                  uppercase
+                  px-5 py-4"
+                >
+                  Item
+                </th>
+
+                <th
+                  class="text-left
+                  text-xs
+                  font-semibold
+                  text-gray-500
+                  uppercase
+                  px-5 py-4"
+                >
+                  Total
+                </th>
+
+                <th
+                  class="text-left
+                  text-xs
+                  font-semibold
+                  text-gray-500
+                  uppercase
+                  px-5 py-4"
+                >
+                  Status
+                </th>
+
+                <th
+                  class="text-right
+                  text-xs
+                  font-semibold
+                  text-gray-500
+                  uppercase
+                  px-5 py-4"
+                >
+                  Aksi
+                </th>
+
+              </tr>
+
+            </thead>
+
+            <tbody
+              class="divide-y
+              divide-gray-100"
+            >
+
+              <% orders.forEach(function(order) { %>
+
+                <tr
+                  class="hover:bg-gray-50"
+                >
+
+                  <!-- ID -->
+
+                  <td
+                    class="px-5 py-4"
+                  >
+
+                    <p
+                      class="font-semibold
+                      text-gray-800"
+                    >
+                      #INV-<%= String(order.id).padStart(4, '0') %>
+                    </p>
+
+                    <p
+                      class="text-xs
+                      text-gray-400
+                      mt-1"
+                    >
+                      <%= new Date(order.createdAt).toLocaleString('id-ID') %>
+                    </p>
+
+                  </td>
+
+                  <!-- CUSTOMER -->
+
+                  <td
+                    class="px-5 py-4"
+                  >
+
+                    <p
+                      class="text-sm
+                      font-medium
+                      text-gray-800"
+                    >
+                      <%= order.buyerName %>
+                    </p>
+
+                    <% if (order.customer) { %>
+
+                      <p
+                        class="text-xs
+                        text-gray-400"
+                      >
+                        <%= order.customer.email %>
+                      </p>
+
+                    <% } %>
+
+                  </td>
+
+                  <!-- ITEMS -->
+
+                  <td
+                    class="px-5 py-4"
+                  >
+
+                    <p
+                      class="text-sm
+                      text-gray-700"
+                    >
+                      <%= order.items.length %>
+                      jenis produk
+                    </p>
+
+                    <p
+                      class="text-xs
+                      text-gray-400
+                      mt-1"
+                    >
+                      <%= order.items.reduce(function(total, item) {
+                        return total + item.quantity;
+                      }, 0) %>
+                      total item
+                    </p>
+
+                  </td>
+
+                  <!-- TOTAL -->
+
+                  <td
+                    class="px-5 py-4"
+                  >
+
+                    <p
+                      class="font-bold
+                      text-gray-800"
+                    >
+                      Rp<%= Number(order.totalAmount).toLocaleString('id-ID') %>
+                    </p>
+
+                  </td>
+
+                  <!-- STATUS -->
+
+                  <td
+                    class="px-5 py-4"
+                  >
+
+                    <% if (order.status === 'pending') { %>
+
+                      <span
+                        class="px-3 py-1
+                        bg-yellow-100
+                        text-yellow-700
+                        rounded-full
+                        text-xs
+                        font-semibold"
+                      >
+                        Pending
+                      </span>
+
+                    <% } else if (order.status === 'processing') { %>
+
+                      <span
+                        class="px-3 py-1
+                        bg-blue-100
+                        text-blue-700
+                        rounded-full
+                        text-xs
+                        font-semibold"
+                      >
+                        Processing
+                      </span>
+
+                    <% } else if (order.status === 'completed') { %>
+
+                      <span
+                        class="px-3 py-1
+                        bg-green-100
+                        text-green-700
+                        rounded-full
+                        text-xs
+                        font-semibold"
+                      >
+                        Completed
+                      </span>
+
+                    <% } else { %>
+
+                      <span
+                        class="px-3 py-1
+                        bg-red-100
+                        text-red-700
+                        rounded-full
+                        text-xs
+                        font-semibold"
+                      >
+                        Cancelled
+                      </span>
+
+                    <% } %>
+
+                  </td>
+
+                  <!-- ACTION -->
+
+                  <td
+                    class="px-5 py-4
+                    text-right"
+                  >
+
+                    <a
+                      href="/invoices/<%= order.id %>"
+                      class="inline-flex
+                      bg-gray-900
+                      hover:bg-gray-800
+                      text-white
+                      px-4 py-2
+                      rounded-lg
+                      text-xs
+                      font-semibold"
+                    >
+                      Detail
+                    </a>
+
+                  </td>
+
+                </tr>
+
+              <% }) %>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    <% } %>
+
+  </main>
+
+</body>
+
+</html>

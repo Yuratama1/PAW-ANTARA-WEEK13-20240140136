@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title><%= title %> | Toko Kita</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-slate-950 flex items-center justify-center px-4">
+
+  <div class="w-full max-w-md">
+
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <div
+        class="inline-flex items-center justify-center w-16 h-16
+        bg-indigo-600 rounded-2xl text-white text-2xl font-bold mb-4"
+      >
+        TK
+      </div>
+
+      <h1 class="text-3xl font-bold text-white">
+        Toko Kita
+      </h1>
+
+      <p class="text-slate-400 mt-2">
+        Masuk untuk melanjutkan
+      </p>
+    </div>
+
+    <!-- Login Card -->
+    <div
+      class="bg-slate-900 border border-slate-800
+      rounded-2xl shadow-xl p-8"
+    >
+
+      <h2 class="text-xl font-semibold text-white mb-6">
+        Login
+      </h2>
+
+      <!-- Error -->
+      <% if (error) { %>
+
+        <div
+          class="mb-5 bg-red-500/10 border border-red-500/30
+          text-red-400 px-4 py-3 rounded-xl text-sm"
+        >
+          <%= error %>
+        </div>
+
+      <% } %>
+
+      <form
+        action="/login"
+        method="POST"
+        class="space-y-5"
+      >
+
+        <!-- Email -->
+        <div>
+          <label
+            for="email"
+            class="block text-sm font-medium text-slate-300 mb-2"
+          >
+            Email
+          </label>
+
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Masukkan email"
+            required
+            class="w-full px-4 py-3 rounded-xl
+            bg-slate-950 border border-slate-700
+            text-white placeholder-slate-500
+            focus:outline-none focus:ring-2 focus:ring-indigo-500
+            focus:border-transparent"
+          >
+        </div>
+
+        <!-- Password -->
+        <div>
+          <label
+            for="password"
+            class="block text-sm font-medium text-slate-300 mb-2"
+          >
+            Password
+          </label>
+
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Masukkan password"
+            required
+            class="w-full px-4 py-3 rounded-xl
+            bg-slate-950 border border-slate-700
+            text-white placeholder-slate-500
+            focus:outline-none focus:ring-2 focus:ring-indigo-500
+            focus:border-transparent"
+          >
+        </div>
+
+        <!-- Submit -->
+        <button
+          type="submit"
+          class="w-full bg-indigo-600 hover:bg-indigo-500
+          text-white font-semibold py-3 px-4 rounded-xl
+          transition duration-200"
+        >
+          Masuk
+        </button>
+
+      </form>
+
+      <!-- Demo Account -->
+      <div
+        class="mt-7 pt-6 border-t border-slate-800"
+      >
+        <p class="text-sm text-slate-500 text-center mb-3">
+          Akun Testing
+        </p>
+
+        <div
+          class="bg-slate-950 rounded-xl p-4
+          text-sm text-slate-400 space-y-3"
+        >
+
+          <div>
+            <p class="text-slate-300 font-medium">
+              Admin
+            </p>
+
+            <p>admin@example.com</p>
+            <p>Password: admin123</p>
+          </div>
+
+          <div class="border-t border-slate-800 pt-3">
+            <p class="text-slate-300 font-medium">
+              Customer
+            </p>
+
+            <p>customer@example.com</p>
+            <p>Password: customer123</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>

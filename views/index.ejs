@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title><%= storeName %></title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50 min-h-screen">
+
+  <%- include('partials/nav', {
+    storeName,
+    active: 'katalog'
+  }) %>
+
+  <main
+    class="max-w-7xl mx-auto px-4 pb-10"
+  >
+
+    <% if (error) { %>
+
+      <div
+        class="bg-red-50
+        border border-red-200
+        text-red-700
+        text-sm rounded-lg
+        px-4 py-3 mb-6"
+      >
+        <%= error %>
+      </div>
+
+    <% } %>
+
+    <div
+      class="grid
+      grid-cols-1
+      xl:grid-cols-4
+      gap-6"
+    >
+
+      <!-- =========================
+           PRODUCT CATALOG
+      ========================== -->
+
+      <section class="xl:col-span-2">
+
+        <div class="mb-5">
+
+          <h2
+            class="text-2xl
+            font-bold text-gray-800"
+          >
+            Produk Kami
+          </h2>
+
+          <p
+            class="text-sm
+            text-gray-500 mt-1"
+          >
+            Pilih beberapa produk dan
+            masukkan ke keranjang.
+          </p>
+
+        </div>
+
+        <div
+          id="product-list"
+          class="grid
+          grid-cols-1
+          md:grid-cols-2
+          gap-4"
+        >
+
+          <% products.forEach(function(product) { %>
+
+            <%- include('partials/product-card', {
+              product: product
+            }) %>
+
+          <% }) %>
+
+        </div>
+
+      </section>
+
+      <!-- =========================
+           CART
+      ========================== -->
+
+      <section
+        class="bg-white
+        border border-gray-200
+        rounded-xl
+        shadow-sm
+        h-fit
+        xl:sticky
+        xl:top-6"
+      >
+
+        <div
+          class="border-b
+          border-gray-200
+          px-4 py-4"
+        >
+
+          <div
+            class="flex
+            items-center
+            justify-between"
+          >
+
+            <div>
+
+              <h2
+                class="font-bold
+                text-gray-800"
+              >
+                🛒 Keranjang
+              </h2>
+
+              <p
+                class="text-xs
+                text-gray-400 mt-1"
+              >
+                Multiple product checkout
+              </p>
+
+            </div>
+
+            <span
+              id="cart-count"
+              class="bg-blue-100
+              text-blue-700
+              text-xs
+              font-bold
+              px-3 py-1
+              rounded-full"
+            >
+              0 item
+            </span>
+
+          </div>
+
+        </div>
+
+        <!-- CART ITEMS -->
+
+        <div
+          id="cart-items"
+          class="p-4
+          space-y-3
+          max-h-[360px]
+          overflow-y-auto"
+        >
+
+          <div
+            class="text-center
+            text-gray-400
+            text-sm py-10"
+          >
+            Keranjang masih kosong.
+          </div>
+
+        </div>
+
+        <!-- CART TOTAL -->
+
+        <div
+          class="border-t
+          border-gray-200
+          p-4"
+        >
+
+          <div
+            class="flex
+            justify-between
+            items-center mb-4"
+          >
+
+            <span
+              class="text-sm
+              text-gray-500"
+            >
+              Total
+            </span>
+
+            <span
+              id="cart-total"
+              class="font-bold
+              text-lg
+              text-gray-900"
+            >
+              Rp0
+            </span>
+
+          </div>
+
+          <form
+            id="checkout-form"
+            action="/order"
+            method="POST"
+          >
+
+            <input
+              type="hidden"
+              name="items"
+              id="checkout-items"
+            >
+
+            <button
+              id="checkout-button"
+              type="submit"
+              disabled
+              class="w-full
+              bg-blue-600
+              hover:bg-blue-700
+              disabled:bg-gray-300
+              disabled:text-gray-500
+              disabled:cursor-not-allowed
+              text-white
+              font-semibold
+              py-3
+              rounded-lg
+              transition"
+            >
+              Checkout
+            </button>
+
+          </form>
+
+          <button
+            id="clear-cart"
+            type="button"
+            class="w-full
+            mt-2
+            text-sm
+            text-red-500
+            hover:text-red-600
+            py-2"
+          >
+            Kosongkan Keranjang
+          </button>
+
+          <p
+            class="text-xs
+            text-gray-400
+            text-center
+            mt-2"
+          >
+            Kamu harus login sebagai
+            Customer untuk checkout.
+          </p>
+
+        </div>
+
+      </section>
+
+      <!-- =========================
+           CHAT AI
+      ========================== -->
+
+      <section
+        class="bg-white
+        border border-gray-200
+        rounded-xl
+        flex flex-col
+        h-[600px]
+        xl:sticky
+        xl:top-6"
+      >
+
+        <div
+          class="border-b
+          border-gray-200
+          px-4 py-3"
+        >
+
+          <h2
+            class="font-semibold
+            text-gray-700"
+          >
+            💬 Chat AI
+          </h2>
+
+          <p
+            class="text-xs
+            text-gray-400
+            mt-1"
+          >
+            Tanya rekomendasi atau
+            perbandingan produk.
+          </p>
+
+        </div>
+
+        <div
+          id="chat-messages"
+          class="flex-1
+          overflow-y-auto
+          px-4 py-3
+          space-y-3"
+        ></div>
+
+        <form
+          id="chat-form"
+          class="border-t
+          border-gray-200
+          p-3 flex gap-2"
+        >
+
+          <input
+            id="chat-input"
+            type="text"
+            placeholder="Tanya produk..."
+            class="flex-1
+            border border-gray-300
+            rounded-lg
+            px-3 py-2
+            text-sm
+            focus:outline-none
+            focus:ring-2
+            focus:ring-blue-400"
+            autocomplete="off"
+          >
+
+          <button
+            id="chat-submit"
+            type="submit"
+            class="bg-blue-600
+            hover:bg-blue-700
+            text-white
+            px-4 py-2
+            rounded-lg
+            text-sm
+            font-semibold"
+          >
+            Kirim
+          </button>
+
+        </form>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- STATE MANAGEMENT -->
+  <script src="/js/store.js"></script>
+
+  <!-- CART -->
+  <script src="/js/cart.js"></script>
+
+  <!-- CHAT -->
+  <script src="/js/utils/formatChatText.js"></script>
+  <script src="/js/chat.js"></script>
+
+</body>
+
+</html>

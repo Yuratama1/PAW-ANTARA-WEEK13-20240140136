@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    <%= title %> | <%= storeName %>
+  </title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-100 min-h-screen">
+
+  <!-- =========================
+       NAVBAR
+  ========================== -->
+
+  <header
+    class="bg-slate-950 text-white border-b border-slate-800"
+  >
+    <div
+      class="max-w-7xl mx-auto px-6 py-4
+      flex items-center justify-between"
+    >
+
+      <div>
+        <h1 class="text-xl font-bold">
+          <%= storeName %>
+        </h1>
+
+        <p class="text-sm text-slate-400">
+          Admin Panel
+        </p>
+      </div>
+
+      <div
+        class="flex items-center gap-6"
+      >
+
+        <nav
+          class="hidden md:flex items-center gap-2"
+        >
+
+          <a
+            href="/admin"
+            class="px-4 py-2 rounded-lg
+            bg-indigo-600 text-white text-sm font-medium"
+          >
+            Dashboard
+          </a>
+
+          <a
+            href="/invoices"
+            class="px-4 py-2 rounded-lg
+            text-slate-300 hover:bg-slate-800
+            text-sm font-medium transition"
+          >
+            Invoice
+          </a>
+
+          <!-- Nanti akan kita aktifkan saat CRUD Product -->
+          <a
+            href="/admin/products"
+            class="px-4 py-2 rounded-lg
+            text-slate-300 hover:bg-slate-800
+            text-sm font-medium transition"
+          >
+            Produk
+          </a>
+
+        </nav>
+
+        <div
+          class="flex items-center gap-3"
+        >
+
+          <div
+            class="hidden sm:block text-right"
+          >
+            <p
+              class="text-sm font-medium"
+            >
+              <%= user.name %>
+            </p>
+
+            <p
+              class="text-xs text-slate-400"
+            >
+              Administrator
+            </p>
+          </div>
+
+          <form
+            action="/logout"
+            method="POST"
+          >
+            <button
+              type="submit"
+              class="px-4 py-2
+              bg-red-600 hover:bg-red-500
+              rounded-lg text-sm font-medium
+              transition"
+            >
+              Logout
+            </button>
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- =========================
+       MAIN CONTENT
+  ========================== -->
+
+  <main
+    class="max-w-7xl mx-auto px-6 py-8"
+  >
+
+    <!-- HEADER -->
+
+    <div class="mb-8">
+      <h2
+        class="text-3xl font-bold text-slate-900"
+      >
+        Dashboard Admin
+      </h2>
+
+      <p
+        class="text-slate-500 mt-2"
+      >
+        Selamat datang,
+        <span class="font-medium">
+          <%= user.name %>
+        </span>.
+        Kelola produk dan pesanan dari sini.
+      </p>
+    </div>
+
+    <!-- =========================
+         STAT CARDS
+    ========================== -->
+
+    <div
+      class="grid grid-cols-1 sm:grid-cols-2
+      lg:grid-cols-4 gap-5 mb-10"
+    >
+
+      <!-- TOTAL PRODUCT -->
+
+      <div
+        class="bg-white rounded-2xl
+        border border-slate-200
+        shadow-sm p-6"
+      >
+        <div
+          class="flex items-center justify-between mb-4"
+        >
+          <div>
+            <p
+              class="text-sm text-slate-500"
+            >
+              Total Produk
+            </p>
+
+            <p
+              class="text-3xl font-bold text-slate-900 mt-1"
+            >
+              <%= stats.totalProducts %>
+            </p>
+          </div>
+
+          <div
+            class="w-12 h-12 rounded-xl
+            bg-indigo-100
+            flex items-center justify-center
+            text-2xl"
+          >
+            📦
+          </div>
+        </div>
+
+        <p
+          class="text-xs text-slate-400"
+        >
+          Produk tersedia di katalog
+        </p>
+      </div>
+
+      <!-- TOTAL ORDER -->
+
+      <div
+        class="bg-white rounded-2xl
+        border border-slate-200
+        shadow-sm p-6"
+      >
+        <div
+          class="flex items-center justify-between mb-4"
+        >
+          <div>
+            <p
+              class="text-sm text-slate-500"
+            >
+              Total Pesanan
+            </p>
+
+            <p
+              class="text-3xl font-bold text-slate-900 mt-1"
+            >
+              <%= stats.totalOrders %>
+            </p>
+          </div>
+
+          <div
+            class="w-12 h-12 rounded-xl
+            bg-blue-100
+            flex items-center justify-center
+            text-2xl"
+          >
+            🛒
+          </div>
+        </div>
+
+        <p
+          class="text-xs text-slate-400"
+        >
+          Seluruh pesanan customer
+        </p>
+      </div>
+
+      <!-- PENDING -->
+
+      <div
+        class="bg-white rounded-2xl
+        border border-slate-200
+        shadow-sm p-6"
+      >
+        <div
+          class="flex items-center justify-between mb-4"
+        >
+          <div>
+            <p
+              class="text-sm text-slate-500"
+            >
+              Pending
+            </p>
+
+            <p
+              class="text-3xl font-bold text-amber-600 mt-1"
+            >
+              <%= stats.pendingOrders %>
+            </p>
+          </div>
+
+          <div
+            class="w-12 h-12 rounded-xl
+            bg-amber-100
+            flex items-center justify-center
+            text-2xl"
+          >
+            ⏳
+          </div>
+        </div>
+
+        <p
+          class="text-xs text-slate-400"
+        >
+          Pesanan menunggu proses
+        </p>
+      </div>
+
+      <!-- COMPLETED -->
+
+      <div
+        class="bg-white rounded-2xl
+        border border-slate-200
+        shadow-sm p-6"
+      >
+        <div
+          class="flex items-center justify-between mb-4"
+        >
+          <div>
+            <p
+              class="text-sm text-slate-500"
+            >
+              Selesai
+            </p>
+
+            <p
+              class="text-3xl font-bold text-emerald-600 mt-1"
+            >
+              <%= stats.completedOrders %>
+            </p>
+          </div>
+
+          <div
+            class="w-12 h-12 rounded-xl
+            bg-emerald-100
+            flex items-center justify-center
+            text-2xl"
+          >
+            ✅
+          </div>
+        </div>
+
+        <p
+          class="text-xs text-slate-400"
+        >
+          Pesanan telah selesai
+        </p>
+      </div>
+
+    </div>
+
+    <!-- =========================
+         QUICK ACTION
+    ========================== -->
+
+    <div
+      class="grid grid-cols-1
+      lg:grid-cols-3 gap-6 mb-10"
+    >
+
+      <a
+        href="/admin/products"
+        class="bg-indigo-600 hover:bg-indigo-500
+        text-white p-6 rounded-2xl
+        transition"
+      >
+        <p
+          class="text-sm text-indigo-100"
+        >
+          Management
+        </p>
+
+        <h3
+          class="text-xl font-bold mt-2"
+        >
+          Kelola Produk
+        </h3>
+
+        <p
+          class="text-sm text-indigo-100 mt-2"
+        >
+          Tambah, edit, dan hapus produk.
+        </p>
+      </a>
+
+      <a
+        href="/invoices"
+        class="bg-slate-900 hover:bg-slate-800
+        text-white p-6 rounded-2xl
+        transition"
+      >
+        <p
+          class="text-sm text-slate-400"
+        >
+          Order
+        </p>
+
+        <h3
+          class="text-xl font-bold mt-2"
+        >
+          Lihat Invoice
+        </h3>
+
+        <p
+          class="text-sm text-slate-400 mt-2"
+        >
+          Lihat semua transaksi customer.
+        </p>
+      </a>
+
+      <a
+        href="/"
+        class="bg-white hover:bg-slate-50
+        border border-slate-200
+        text-slate-900 p-6 rounded-2xl
+        transition"
+      >
+        <p
+          class="text-sm text-slate-500"
+        >
+          Store
+        </p>
+
+        <h3
+          class="text-xl font-bold mt-2"
+        >
+          Lihat Katalog
+        </h3>
+
+        <p
+          class="text-sm text-slate-500 mt-2"
+        >
+          Preview halaman customer.
+        </p>
+      </a>
+
+    </div>
+
+    <!-- =========================
+         LATEST ORDER
+    ========================== -->
+
+    <section
+      class="bg-white
+      border border-slate-200
+      rounded-2xl shadow-sm
+      overflow-hidden"
+    >
+
+      <div
+        class="px-6 py-5
+        border-b border-slate-200
+        flex justify-between items-center"
+      >
+        <div>
+          <h3
+            class="text-lg font-bold text-slate-900"
+          >
+            Pesanan Terbaru
+          </h3>
+
+          <p
+            class="text-sm text-slate-500 mt-1"
+          >
+            Lima pesanan terakhir yang masuk.
+          </p>
+        </div>
+
+        <a
+          href="/invoices"
+          class="text-sm font-medium
+          text-indigo-600 hover:text-indigo-500"
+        >
+          Lihat semua
+        </a>
+      </div>
+
+      <% if (latestOrders.length === 0) { %>
+
+        <div
+          class="py-16 px-6 text-center"
+        >
+          <div
+            class="text-5xl mb-4"
+          >
+            🛒
+          </div>
+
+          <h4
+            class="font-semibold text-slate-800"
+          >
+            Belum ada pesanan
+          </h4>
+
+          <p
+            class="text-sm text-slate-500 mt-2"
+          >
+            Pesanan customer akan muncul di sini.
+          </p>
+        </div>
+
+      <% } else { %>
+
+        <div class="overflow-x-auto">
+
+          <table
+            class="w-full text-left"
+          >
+
+            <thead
+              class="bg-slate-50
+              text-xs uppercase text-slate-500"
+            >
+              <tr>
+                <th
+                  class="px-6 py-4"
+                >
+                  Invoice
+                </th>
+
+                <th
+                  class="px-6 py-4"
+                >
+                  Customer
+                </th>
+
+                <th
+                  class="px-6 py-4"
+                >
+                  Produk
+                </th>
+
+                <th
+                  class="px-6 py-4"
+                >
+                  Qty
+                </th>
+
+                <th
+                  class="px-6 py-4"
+                >
+                  Status
+                </th>
+              </tr>
+            </thead>
+
+            <tbody
+              class="divide-y divide-slate-100"
+            >
+
+              <% latestOrders.forEach((order) => { %>
+
+                <tr
+                  class="hover:bg-slate-50"
+                >
+
+                  <td
+                    class="px-6 py-4
+                    font-medium text-slate-900"
+                  >
+                    #INV-<%= String(order.id).padStart(4, '0') %>
+                  </td>
+
+                  <td
+                    class="px-6 py-4
+                    text-slate-600"
+                  >
+                    <%= order.buyerName %>
+                  </td>
+
+                  <td
+                    class="px-6 py-4
+                    text-slate-600"
+                  >
+                    <%= order.Product ? order.Product.name : '-' %>
+                  </td>
+
+                  <td
+                    class="px-6 py-4
+                    text-slate-600"
+                  >
+                    <%= order.quantity %>
+                  </td>
+
+                  <td
+                    class="px-6 py-4"
+                  >
+
+                    <% if (order.status === 'pending') { %>
+
+                      <span
+                        class="inline-flex px-3 py-1
+                        rounded-full text-xs font-medium
+                        bg-amber-100 text-amber-700"
+                      >
+                        Pending
+                      </span>
+
+                    <% } else if (order.status === 'completed') { %>
+
+                      <span
+                        class="inline-flex px-3 py-1
+                        rounded-full text-xs font-medium
+                        bg-emerald-100 text-emerald-700"
+                      >
+                        Completed
+                      </span>
+
+                    <% } else { %>
+
+                      <span
+                        class="inline-flex px-3 py-1
+                        rounded-full text-xs font-medium
+                        bg-slate-100 text-slate-600"
+                      >
+                        <%= order.status %>
+                      </span>
+
+                    <% } %>
+
+                  </td>
+
+                </tr>
+
+              <% }) %>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      <% } %>
+
+    </section>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Order Berhasil</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body
+  class="bg-gray-50
+  min-h-screen
+  flex items-center
+  justify-center
+  px-4 py-10"
+>
+
+  <div
+    class="bg-white
+    border border-gray-200
+    rounded-2xl
+    p-6
+    w-full
+    max-w-xl
+    shadow-sm"
+  >
+
+    <!-- =========================
+         SUCCESS ICON
+    ========================== -->
+
+    <div class="text-center mb-6">
+
+      <div class="text-5xl mb-3">
+        ✅
+      </div>
+
+      <h1
+        class="text-2xl
+        font-bold
+        text-gray-800"
+      >
+        Order Berhasil!
+      </h1>
+
+      <p
+        class="text-sm
+        text-gray-500
+        mt-2"
+      >
+        Pesanan kamu sudah berhasil disimpan.
+      </p>
+
+    </div>
+
+    <!-- =========================
+         ORDER INFORMATION
+    ========================== -->
+
+    <div
+      class="bg-gray-50
+      border border-gray-200
+      rounded-xl
+      p-4
+      mb-5"
+    >
+
+      <div
+        class="grid
+        grid-cols-2
+        gap-4
+        text-sm"
+      >
+
+        <!-- INVOICE -->
+
+        <div>
+
+          <p
+            class="text-gray-400
+            text-xs"
+          >
+            Invoice
+          </p>
+
+          <p
+            class="font-semibold
+            text-gray-800
+            mt-1"
+          >
+            #INV-<%= String(order.id).padStart(4, '0') %>
+          </p>
+
+        </div>
+
+        <!-- CUSTOMER -->
+
+        <div>
+
+          <p
+            class="text-gray-400
+            text-xs"
+          >
+            Customer
+          </p>
+
+          <p
+            class="font-semibold
+            text-gray-800
+            mt-1"
+          >
+            <%= order.buyerName %>
+          </p>
+
+        </div>
+
+        <!-- STATUS -->
+
+        <div>
+
+          <p
+            class="text-gray-400
+            text-xs"
+          >
+            Status
+          </p>
+
+          <span
+            class="inline-flex
+            mt-1
+            px-3 py-1
+            bg-yellow-100
+            text-yellow-700
+            text-xs
+            font-semibold
+            rounded-full"
+          >
+            <%= order.status %>
+          </span>
+
+        </div>
+
+        <!-- TOTAL PRODUCT TYPE -->
+
+        <div>
+
+          <p
+            class="text-gray-400
+            text-xs"
+          >
+            Jumlah Produk
+          </p>
+
+          <p
+            class="font-semibold
+            text-gray-800
+            mt-1"
+          >
+            <%= order.items.length %> jenis produk
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- =========================
+         ORDER ITEMS
+    ========================== -->
+
+    <div
+      class="border
+      border-gray-200
+      rounded-xl
+      overflow-hidden
+      mb-5"
+    >
+
+      <div
+        class="bg-gray-50
+        px-4 py-3
+        border-b
+        border-gray-200"
+      >
+
+        <h2
+          class="font-semibold
+          text-gray-700"
+        >
+          Detail Produk
+        </h2>
+
+      </div>
+
+      <div
+        class="divide-y
+        divide-gray-100"
+      >
+
+        <% if (order.items && order.items.length > 0) { %>
+
+          <% order.items.forEach(function(item) { %>
+
+            <div class="p-4">
+
+              <div
+                class="flex
+                justify-between
+                items-start
+                gap-4"
+              >
+
+                <!-- PRODUCT INFORMATION -->
+
+                <div>
+
+                  <p
+                    class="font-semibold
+                    text-gray-800"
+                  >
+                    <%= item.product ? item.product.name : 'Produk' %>
+                  </p>
+
+                  <p
+                    class="text-sm
+                    text-gray-500
+                    mt-1"
+                  >
+                    <%= item.quantity %>
+                    ×
+                    Rp<%= Number(item.price).toLocaleString('id-ID') %>
+                  </p>
+
+                </div>
+
+                <!-- SUBTOTAL -->
+
+                <p
+                  class="font-bold
+                  text-gray-800
+                  whitespace-nowrap"
+                >
+                  Rp<%= Number(item.subtotal).toLocaleString('id-ID') %>
+                </p>
+
+              </div>
+
+            </div>
+
+          <% }) %>
+
+        <% } else { %>
+
+          <div
+            class="p-6
+            text-center
+            text-sm
+            text-gray-400"
+          >
+            Tidak ada detail produk.
+          </div>
+
+        <% } %>
+
+      </div>
+
+    </div>
+
+    <!-- =========================
+         ORDER TOTAL
+    ========================== -->
+
+    <div
+      class="flex
+      justify-between
+      items-center
+      bg-blue-50
+      border
+      border-blue-100
+      rounded-xl
+      px-4 py-4
+      mb-6"
+    >
+
+      <span
+        class="font-medium
+        text-gray-600"
+      >
+        Total Pembayaran
+      </span>
+
+      <span
+        class="text-xl
+        font-bold
+        text-blue-600"
+      >
+        Rp<%= Number(order.totalAmount).toLocaleString('id-ID') %>
+      </span>
+
+    </div>
+
+    <!-- =========================
+         INFORMATION
+    ========================== -->
+
+    <div
+      class="bg-yellow-50
+      border border-yellow-100
+      rounded-xl
+      p-4
+      mb-5"
+    >
+
+      <p
+        class="text-xs
+        text-yellow-700
+        text-center"
+      >
+        Pesanan kamu sedang menunggu
+        proses dari admin.
+      </p>
+
+    </div>
+
+    <!-- =========================
+         BACK BUTTON
+    ========================== -->
+
+    <a
+      href="/"
+      id="back-to-store"
+
+      class="block
+      w-full
+      text-center
+      bg-blue-600
+      hover:bg-blue-700
+      text-white
+      font-semibold
+      py-3
+      rounded-xl
+      transition"
+    >
+      Kembali ke Katalog
+    </a>
+
+  </div>
+
+  <!-- =========================
+       CLEAR CART AFTER SUCCESS
+  ========================== -->
+
+  <script>
+    localStorage.removeItem('week13_cart');
+  </script>
+
+</body>
+
+</html>
